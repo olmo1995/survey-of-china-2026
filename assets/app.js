@@ -628,13 +628,18 @@
       h += '<div class="kp-unit"><h3>' + esc(u.title) + ' <span class="n">' + kps.length + ' key points</span></h3>';
       kps.forEach(function (k) {
         var n = Q.filter(function (q) { return q.kp === k.n; }).length;
-        var body;
-        if (Array.isArray(k.summary) && k.summary.length) {
-          body = '<ul class="kp-list">' + k.summary.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + '</ul>';
+        var body = '';
+        if (Array.isArray(k.summary)) {
+          body += '<ul class="kp-list">' +
+            k.summary.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + '</ul>';
         } else if (k.summary) {
-          body = '<p>' + esc(k.summary) + '</p>';
+          body += '<p class="kp-prose">' + esc(k.summary) + '</p>';
         } else {
-          body = '<p class="muted">No summary yet.</p>';
+          body += '<p class="muted">No summary yet.</p>';
+        }
+        if (Array.isArray(k.points) && k.points.length) {
+          body += '<ul class="kp-list">' +
+            k.points.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + '</ul>';
         }
         h += '<details class="kp"><summary><span class="kp-n">' + k.n + '</span><span>' + esc(cleanTitle(k.title)) + '</span></summary>' +
           '<div class="kp-body">' + body +
