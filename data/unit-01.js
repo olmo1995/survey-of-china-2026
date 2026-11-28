@@ -102,7 +102,27 @@
       { name: "Special administrative region", items: ["Hong Kong", "Macau"] }
     ] },
 
-  /* ---------------- kp 5 — famous rivers and mountains ---------------- */
+  { id: "U01-MC-16", type: "mc", kp: 4, ref: "Study Guide, Question Types (sample question)",
+    q: "What is the capital of China?",
+    options: ["Beijing", "Shanghai", "Chengdu", "Shenzhen"],
+    answer: 0,
+    exp: "Beijing is the capital of China. The Study Guide uses exactly this question as its example of the multiple-choice format." },
+
+  { id: "U01-TF-13", type: "tf", kp: 4, ref: "Study Guide, Question Types (sample question)",
+    q: "The capital of China is Shanghai.",
+    a: false,
+    exp: "The capital is Beijing. The Study Guide uses \"The capital of China is Shanghai\" as its example of a false statement in the true-or-false section." },
+
+  { id: "U01-EXP-04", type: "exp", kp: 1, ref: "Study Guide, slide 2; Topic deck: Geography, slides 10-22",
+    q: "What are the main characteristics of China's terrain? Explain it in detail.",
+    ans: [
+      "China's terrain is a three-step terrace structure — the land descends in great stages from west to east.",
+      "The west is high and the east is low: the highest step is the plateau country, the lowest is the eastern plains and coast.",
+      "The Qinghai-Tibet Plateau is the highest and largest plateau and is called the 'roof of the world'.",
+      "Qomolangma in the Himalaya Mountains, on the border with Nepal, is the world's highest peak at 8848.13 m.",
+      "China has four major basins — the Tarim, Junggar, Qaidam and Sichuan — plus extensive mountains and plains."
+    ] },
+
   { id: "U01-MC-07", type: "mc", kp: 5, ref: "Study Guide, slide 3",
     q: "Which river is the longest river in China?",
     options: ["The Yellow River", "The Pearl River", "The Yangtze River", "The Heilongjiang River"],

@@ -616,7 +616,10 @@
   function renderGuide() {
     var totalKp = META.kps.length;
     var h = '<div class="page-head"><span class="eyebrow">Key points</span><h1>All ' + totalKp + ' exam key points</h1>' +
-      '<p>Grouped into ' + META.units.length + ' units. Open one to read the summary, then drill exactly those questions.</p></div>';
+      '<p>Grouped into ' + META.units.length + ' units. Open one to read the summary, then drill exactly those questions.</p>' +
+      '<div class="btn-row" style="margin-top:14px">' +
+      '<a class="btn small ghost" href="study_guide.pdf" target="_blank" rel="noopener">📄 Open the Study Guide PDF (88 slides)</a>' +
+      '</div></div>';
     META.units.forEach(function (u) {
       var kps = u.kps.map(kpOf).filter(Boolean);
       h += '<div class="kp-unit"><h3>' + esc(u.title) + ' <span class="n">' + kps.length + ' key points</span></h3>';
@@ -867,6 +870,9 @@
     if (!fab || !modal) return;
     var frame = modal.querySelector("iframe");
     function open() {
+      var isMobile = window.matchMedia("(max-width: 720px)").matches ||
+        /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
+      if (isMobile) { window.open("study_guide.pdf", "_blank"); return; }
       if (frame && frame.getAttribute("src") === "about:blank") frame.src = frame.dataset.src;
       modal.classList.add("open");
       document.body.style.overflow = "hidden";

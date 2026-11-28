@@ -4,8 +4,8 @@ A static study website for the course **Survey of China (Fall 2026)**, built fro
 *Study Guide 2026 Fall* (88 slides) and the course lecture decks. The question bank covers all
 **69 exam key points** across **12 units** and **8 question types**.
 
-**424 questions** · 146 multiple choice · 102 true/false · 62 fill-in-the-blank · 37 essay ·
-32 term definitions · 21 matching · 15 classification · 9 ordering.
+**430 questions** · 149 multiple choice · 103 true/false · 62 fill-in-the-blank · 38 essay ·
+33 term definitions · 21 matching · 15 classification · 9 ordering.
 
 No framework, no build step, no server. `index.html` + plain files.
 
@@ -102,7 +102,7 @@ needed by the site itself.
 ## 4. Study features
 
 - **Practice** — pick a question type (or the mixed drill), filter by unit and by source
-  (*All sources* = 424 items · *Study Guide only* = 232 items), choose a session length.
+  (*All sources* = 430 items · *Study Guide only* = 236 items), choose a session length.
   Instant feedback with the source key point on every question.
 - **Mock exam** — generates a paper with the real blueprint (20 MCQ · 10 T/F · 4 terms choose 2 ·
   6 essays choose 3), 90-minute timer, instant grading of the objective sections and model answers for

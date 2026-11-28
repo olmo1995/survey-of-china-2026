@@ -364,5 +364,22 @@
 
   { id: "U07-ORD-03", type: "order", kp: 51, ref: "Study Guide, slides 54-55",
     prompt: "Put these Opium War events in chronological order, earliest first.",
-    items: ["Destruction of opium at Humen", "The First Opium War begins", "The Treaty of Nanjing is signed", "The Second Opium War begins", "The Old Summer Palace is burned"] }
+    items: ["Destruction of opium at Humen", "The First Opium War begins", "The Treaty of Nanjing is signed", "The Second Opium War begins", "The Old Summer Palace is burned"] },
+
+  /* ---------- May 4th Movement (sample term from the Study Guide) ---------- */
+  { id: "U07-DEF-05", type: "def", kp: 51, ref: "Topic deck: History of China, slides 98-99; Study Guide, Question Types (sample term)",
+    term: "May 4th Movement (五四运动)",
+    def: "The May 4th Student Movement of 1919, an anti-imperialist and anti-feudal patriotic movement. Its direct cause was the unequal treaties imposed on China after the First World War and the diplomatic failure at the Paris Peace Conference. Students began it in Beijing and it grew into a nationwide protest; after 5 June its centre moved to Shanghai. It marked the introduction of new ideologies into China, above all Marxism-Leninism, and the entry of the Chinese proletariat onto the political stage." },
+
+  { id: "U07-MC-21", type: "mc", kp: 51, ref: "Topic deck: History of China, slides 98-99",
+    q: "What was the direct cause of the May 4th Movement of 1919?",
+    options: ["The unequal treaties imposed on China after the First World War", "The founding of the Communist Party of China",
+              "The abolition of the imperial examination system", "The death of Sun Yat-sen"],
+    answer: 0,
+    exp: "The lecture says the direct cause was the unequal treaties imposed on China after the First World War; the movement grew out of patriotic student protest and became a national movement." },
+
+  { id: "U07-TF-15", type: "tf", kp: 51, ref: "Topic deck: History of China, slides 98-99",
+    q: "The May 4th Movement began among students in Beijing in 1919.",
+    a: true,
+    exp: "Out of patriotism students initiated the movement in Beijing in 1919; after 5 June the centre of the movement moved to Shanghai, and it became a national protest by people from all walks of life." }
 );
