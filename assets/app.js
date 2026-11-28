@@ -41,7 +41,7 @@
   var view = "practice";
   var session = null;      // {items:[], idx, answered, correct, mode, labels}
   var exam = null;         // {paper, start, end, mins, submitted}
-  var practiceFilter = { unit: 0 }; // 0 = all
+  var practiceFilter = { unit: 0, source: "all" }; // unit 0 = all; source: all | guide
   var pendingExam = false;
 
   /* ---------------------------------------------------------------- types */
@@ -142,9 +142,12 @@
   }
 
   /* ============================================================ PRACTICE */
+  function sourceOk(q) {
+    return practiceFilter.source !== "guide" || /study guide/i.test(String(q.ref || ""));
+  }
   function countBy(type, unit) {
     return Q.filter(function (q) {
-      return q.type === type && (!unit || unitOf(q.kp).id === unit);
+      return q.type === type && (!unit || unitOf(q.kp).id === unit) && sourceOk(q);
     }).length;
   }
   function renderPracticeHome() {
@@ -157,7 +160,7 @@
         '<span class="mc-count">' + n + ' question' + (n === 1 ? "" : "s") + ' available</span></button>';
     }).join("");
 
-    var total = Q.filter(function (q) { return !practiceFilter.unit || unitOf(q.kp).id === practiceFilter.unit; }).length;
+    var total = Q.filter(function (q) { return (!practiceFilter.unit || unitOf(q.kp).id === practiceFilter.unit) && sourceOk(q); }).length;
 
     var chips = '<button class="chip' + (practiceFilter.unit === 0 ? " active" : "") + '" data-unit="0">All units</button>' +
       META.units.map(function (u) {
@@ -184,6 +187,11 @@
       '<span class="mc-count">' + total + ' questions available</span></button>' + modes + '</div>' +
       '<div class="section-title"><h2>Filter by unit</h2></div>' +
       '<div class="chips">' + chips + '</div>' +
+      '<div class="section-title"><h2>Source</h2><span class="hint">deck-based items fill the key points the Study Guide only lists</span></div>' +
+      '<div class="chips">' +
+      '<button class="chip' + (practiceFilter.source !== "guide" ? " active" : "") + '" data-src="all">All sources · ' + Q.length + '</button>' +
+      '<button class="chip' + (practiceFilter.source === "guide" ? " active" : "") + '" data-src="guide">Study Guide only · ' +
+      Q.filter(function (q) { return /study guide/i.test(String(q.ref || "")); }).length + '</button></div>' +
       '<div class="section-title"><h2>Session length</h2></div>' +
       '<div class="field" style="max-width:260px"><select id="size-select">' +
       '<option value="10">10 questions</option><option value="20" selected>20 questions</option>' +
@@ -196,6 +204,7 @@
       if (opts.type && opts.type !== "mixed" && q.type !== opts.type) return false;
       if (opts.unit && unitOf(q.kp).id !== opts.unit) return false;
       if (opts.kp && q.kp !== opts.kp) return false;
+      if (!sourceOk(q)) return false;
       return true;
     });
     if (!pool.length) { alert("No questions match that filter yet."); return; }
@@ -683,6 +692,12 @@
     $$("[data-unit]", v).forEach(function (b) {
       b.onclick = function () {
         practiceFilter.unit = parseInt(b.dataset.unit, 10);
+        render();
+      };
+    });
+    $$("[data-src]", v).forEach(function (b) {
+      b.onclick = function () {
+        practiceFilter.source = b.dataset.src;
         render();
       };
     });

@@ -101,7 +101,8 @@ needed by the site itself.
 
 ## 4. Study features
 
-- **Practice** — pick a question type (or the mixed drill), filter by unit, choose a session length.
+- **Practice** — pick a question type (or the mixed drill), filter by unit and by source
+  (*All sources* = 424 items · *Study Guide only* = 232 items), choose a session length.
   Instant feedback with the source key point on every question.
 - **Mock exam** — generates a paper with the real blueprint (20 MCQ · 10 T/F · 4 terms choose 2 ·
   6 essays choose 3), 90-minute timer, instant grading of the objective sections and model answers for
