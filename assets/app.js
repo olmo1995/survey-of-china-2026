@@ -90,6 +90,9 @@
     }
     return s;
   }
+  function cleanTitle(t) {
+    return String(t == null ? "" : t).replace(/\s+/g, " ").replace(/\(\s+/g, "(").replace(/\s+\)/g, ")").trim();
+  }
   function kpLabel(q) {
     var k = kpOf(q.kp);
     return "Key point " + q.kp + (k ? " · " + shortTitle(k.title) : "");
@@ -625,8 +628,17 @@
       h += '<div class="kp-unit"><h3>' + esc(u.title) + ' <span class="n">' + kps.length + ' key points</span></h3>';
       kps.forEach(function (k) {
         var n = Q.filter(function (q) { return q.kp === k.n; }).length;
-        h += '<details class="kp"><summary><span class="kp-n">' + k.n + '</span><span>' + esc(k.title) + '</span></summary>' +
-          '<div class="kp-body">' + (k.summary ? '<p>' + esc(k.summary) + '</p>' : '<p class="muted">No summary yet.</p>') +
+        var body;
+        if (Array.isArray(k.summary) && k.summary.length) {
+          body = '<ul class="kp-list">' + k.summary.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + '</ul>';
+        } else if (k.summary) {
+          body = '<p>' + esc(k.summary) + '</p>';
+        } else {
+          body = '<p class="muted">No summary yet.</p>';
+        }
+        h += '<details class="kp"><summary><span class="kp-n">' + k.n + '</span><span>' + esc(cleanTitle(k.title)) + '</span></summary>' +
+          '<div class="kp-body">' + body +
+          (k.note ? '<p class="kp-note">' + esc(k.note) + '</p>' : '') +
           '<p class="src muted">' + esc(k.src || "") + ' · ' + n + ' questions available</p>' +
           (n ? '<button class="btn small ghost" data-kp="' + k.n + '">Practise these ' + n + ' questions</button>' : "") +
           '</div></details>';
