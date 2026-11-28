@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Survey of China — Fall 2026 study hub. Practice multiple choice, true/false, term definitions, essays, cloze, matching, ordering and classification questions generated from the official Study Guide.">
+<meta name="theme-color" content="#121212">
+<title>Survey of China · Study Hub (Fall 2026)</title>
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23d32f2f'/><text x='50' y='70' font-size='58' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'>%E4%B8%AD</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="seal">中</span>
+      <span>Survey of China<small>Study Hub · Fall 2026</small></span>
+    </div>
+    <span class="spacer"></span>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="practice">Practice</button>
+      <button class="tab" data-view="exam">Mock exam</button>
+      <button class="tab" data-view="guide">Key points</button>
+      <button class="tab" data-view="progress">Progress</button>
+    </nav>
+    <button class="icon-btn" id="theme-btn" title="Switch light / dark theme" aria-label="Switch theme">◐</button>
+  </div>
+</header>
+
+<main class="wrap" id="view"></main>
+
+<button class="pdf-fab" id="pdf-fab" title="Open the Study Guide PDF (88 slides)" aria-label="Open the Study Guide PDF">📄</button>
+
+<div class="pdf-modal" id="pdf-modal" role="dialog" aria-modal="true" aria-label="Study Guide PDF">
+  <div class="pdf-head">
+    <h3>Study Guide — Fall 2026 <span class="muted tiny">88 slides</span></h3>
+    <div class="btn-row">
+      <a class="btn small ghost" href="study_guide.pdf" target="_blank" rel="noopener">Open in new tab</a>
+      <button class="btn small" id="pdf-close">Close</button>
+    </div>
+  </div>
+  <iframe src="about:blank" data-src="study_guide.pdf" title="Study Guide PDF"></iframe>
+</div>
+
+<footer class="footer wrap">
+  <p>Built from the official <em>Study Guide for “Survey of China” — Fall 2026</em> (69 key points).</p>
+  <p>Every question is traceable to a key point and slide. Press <span class="kbd">1</span>–<span class="kbd">4</span> to answer, <span class="kbd">Enter</span> for next.</p>
+</footer>
+
+<!-- ===== data (classic scripts so index.html also works from file://) ===== -->
+<script src="data/meta.js"></script>
+<script src="data/unit-01.js"></script>
+<script src="data/unit-02.js"></script>
+<script src="data/unit-03.js"></script>
+<script src="data/unit-04.js"></script>
+<script src="data/unit-05.js"></script>
+<script src="data/unit-06.js"></script>
+<script src="data/unit-07.js"></script>
+<script src="data/unit-08.js"></script>
+<script src="data/unit-09.js"></script>
+<script src="data/unit-10.js"></script>
+<script src="data/unit-11.js"></script>
+<script src="data/unit-12.js"></script>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
