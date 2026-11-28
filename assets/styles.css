@@ -59,9 +59,10 @@ body {
   line-height: 1.6;
   padding: 0 14px 90px;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
-.wrap { max-width: 880px; margin: 0 auto; }
+.wrap { max-width: 880px; margin: 0 auto; min-width: 0; }
 
 /* ---------- top bar ---------- */
 .topbar {
@@ -72,8 +73,8 @@ body {
   margin: 0 -14px 18px;
   padding: 10px 14px;
 }
-.topbar-inner { max-width: 880px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; letter-spacing: .2px; }
+.topbar-inner { max-width: 880px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-width: 0; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; letter-spacing: .2px; min-width: 0; }
 .brand .seal {
   width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center;
   background: var(--primary); color: #fff; font-size: 15px; font-weight: 800; flex: 0 0 auto;
@@ -328,3 +329,12 @@ details.kp .kp-body .src { font-size: 11.5px; }
 
 /* keep the PDF button clear of the sticky exam bar */
 body.exam-mode .pdf-fab { display: none; }
+
+/* mobile safety: never let the grid or the tab strip force horizontal overflow */
+.tabs { min-width: 0; flex: 0 1 auto; }
+.mode-grid { grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); }
+@media (max-width: 420px) {
+  .mode-grid { grid-template-columns: 1fr; }
+  .tabs { width: 100%; order: 3; }
+  .topbar .spacer { display: none; }
+}
